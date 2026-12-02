@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Txtura — Private Glassmorphism SMS &amp; MMS for Android</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <meta name="description" content="Txtura is a private, modern Default SMS and MMS messaging app for Android in 50 languages with liquid glass design, live animated Txturas, local Wi-Fi phone-to-tablet pairing, Hidden Chats, adaptive widgets, Android Auto support, and optional end-to-end encrypted Google Drive backup." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(18, 26, 44, 0.72);
+      --surface-elevated: rgba(27, 39, 64, 0.78);
+      --border: rgba(148, 184, 255, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.42);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(59, 130, 246, 0.25), transparent 60%),
+        radial-gradient(700px 450px at 85% 5%, rgba(52, 211, 153, 0.16), transparent 55%),
+        radial-gradient(800px 600px at 50% 100%, rgba(99, 102, 241, 0.18), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 28px 18px 56px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      backdrop-filter: blur(16px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(96, 165, 250, 0.22);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      padding: 36px 32px;
+      border-color: var(--border-strong);
+      background: linear-gradient(155deg, rgba(22, 33, 58, 0.84), rgba(13, 20, 36, 0.82));
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero p {
+      max-width: 68ch;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(96, 165, 250, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: rgba(147, 197, 253, 0.5);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(16px);
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .feature p {
+      font-size: 0.9rem;
+    }
+
+    .legal-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 28px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./logo.png" alt="Txtura logo" />
+        <span>Txtura</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en')">English</button>
+        <button id="btn-sr" class="lang-btn" type="button" onclick="setLang('sr')">Srpski</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH CONTENT -->
+    <main id="content-en">
+      <section class="card hero">
+        <div class="hero-header">
+          <img class="hero-logo" src="./logo.png" alt="Txtura app icon" />
+          <div>
+            <span class="pill">Privacy by Design &bull; Android SMS &amp; MMS</span>
+            <h1>Private, Modern SMS &amp; MMS Crafted in Liquid Glass</h1>
+          </div>
+        </div>
+        <p>
+          <strong>Txtura</strong> (<code>com.txtura</code>) is a fast, ad-free Default SMS and MMS messaging application for Android phones, tablets, and foldables. Your messages stay 100% private on your device with SQLCipher AES-256 local encryption, zero analytics, encrypted local Wi-Fi phone-to-tablet pairing, and optional end-to-end encrypted Google Drive backup.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.txtura" target="_blank" rel="noopener">Get Txtura on Google Play</a>
+          <a class="btn" href="./PRIVACY_POLICY">Privacy Policy</a>
+          <a class="btn" href="./TERMS_OF_SERVICE">Terms of Service</a>
+          <a class="btn" href="./DATA_SAFETY">Data Safety</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="feature">
+          <h3>Local Wi-Fi Phone &amp; Tablet Pairing</h3>
+          <p>Pair a SIM-less tablet directly with your phone via QR code over local Wi-Fi with end-to-end encryption and zero cloud servers to sync chats and send SMS, MMS, and voice messages.</p>
+        </article>
+        <article class="feature">
+          <h3>12 App Icons, Live Themes &amp; 50 Languages</h3>
+          <p>Pick from 12 curated app icons, preview Light, Dark, AMOLED, and Auto themes with live animated Txturas (including the cosmic Astronaut theme), switch languages across 50 supported locales, and enjoy resizable split screens on tablets and foldables.</p>
+        </article>
+        <article class="feature">
+          <h3>Local-First Security &amp; Hidden Chats</h3>
+          <p>SQLCipher AES-256 database encryption, biometric/PIN app lock, Hidden Chats with remote tablet unlock approval, EXIF stripping, and on-device scam &amp; verification code protection.</p>
+        </article>
+        <article class="feature">
+          <h3>Encrypted Google Drive Backup, Android Auto &amp; Widgets</h3>
+          <p>Optional on-device encrypted Google Drive backup (<code>drive.appdata</code>), 4 adaptive home screen widgets, Android Auto &amp; smartwatch replies, Dual SIM, and reliable scheduled messages.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Google Drive API &amp; Privacy Transparency</h2>
+        <p>
+          Google Drive integration and local Wi-Fi tablet pairing in Txtura are completely optional and disabled by default. When Google Drive backup is explicitly enabled, Txtura requests only the non-sensitive <code>https://www.googleapis.com/auth/drive.appdata</code> scope to store, restore, or delete the user's own AES-256-GCM encrypted backup file in their private hidden app folder. Txtura cannot access any other Google Drive files and strictly complies with the Google API Services User Data Policy, including Limited Use requirements.
+        </p>
+        <div class="legal-list">
+          <a class="btn" href="./PRIVACY_POLICY">Read Full Privacy Policy</a>
+          <a class="btn" href="./TERMS_OF_SERVICE">Read Terms of Service</a>
+          <a class="btn" href="./DATA_SAFETY">Google Play Data Safety Details</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SERBIAN CONTENT -->
+    <main id="content-sr" class="hidden">
+      <section class="card hero">
+        <div class="hero-header">
+          <img class="hero-logo" src="./logo.png" alt="Txtura ikonica aplikacije" />
+          <div>
+            <span class="pill">Privatnost na prvom mestu &bull; Android SMS i MMS</span>
+            <h1>Privatne, moderne SMS i MMS poruke u dizajnu tečnog stakla</h1>
+          </div>
+        </div>
+        <p>
+          <strong>Txtura</strong> (<code>com.txtura</code>) je brza podrazumevana SMS i MMS aplikacija za Android telefone, tablete i preklopne uređaje bez reklama i praćenja. Sve vaše poruke ostaju potpuno privatne na uređaju uz šifrovanu lokalnu bazu, lokalno povezivanje telefona i tableta preko Wi-Fi mreže i opcionu šifrovanu Google Drive rezervnu kopiju.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.txtura" target="_blank" rel="noopener">Preuzmi na Google Play prodavnici</a>
+          <a class="btn" href="./PRIVACY_POLICY">Politika privatnosti</a>
+          <a class="btn" href="./TERMS_OF_SERVICE">Uslovi korišćenja</a>
+          <a class="btn" href="./DATA_SAFETY">Bezbednost podataka</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="feature">
+          <h3>Lokalno povezivanje telefona i tableta</h3>
+          <p>Uparite tablet bez SIM kartice direktno sa telefonom skeniranjem QR koda preko lokalne Wi-Fi mreže — potpuno šifrovano i bez spoljnih servera, za slanje SMS, MMS i glasovnih poruka.</p>
+        </article>
+        <article class="feature">
+          <h3>12 ikonica, teme uživo i 50 jezika</h3>
+          <p>Izaberite jednu od 12 ikonica aplikacije, isprobajte svetli, tamni, AMOLED i automatski režim uz pokretne Txture (uključujući svemirsku temu Astronaut), koristite aplikaciju na 50 svetskih jezika i uživajte u pomerljivoj podeli ekrana na tabletima i preklopnim uređajima.</p>
+        </article>
+        <article class="feature">
+          <h3>Lokalna bezbednost i Sakriveni razgovori</h3>
+          <p>Šifrovana lokalna baza poruka, biometrijsko i PIN zaključavanje, Sakriveni razgovori sa daljinskim odobrenjem na telefonu, uklanjanje podataka o lokaciji sa slika i zaštita od lažnih linkova.</p>
+        </article>
+        <article class="feature">
+          <h3>Šifrovana rezervna kopija, Android Auto i vidžeti</h3>
+          <p>Opciona šifrovana Google Drive rezervna kopija (<code>drive.appdata</code>), 4 prilagodljiva vidžeta, podrška za Android Auto i pametne satove, dve SIM kartice i pouzdano zakazivanje poruka.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Google Drive i transparentnost privatnosti</h2>
+        <p>
+          Povezivanje sa Google Drive nalogom i lokalno uparivanje telefona i tableta potpuno su opcioni i podrazumevano isključeni. Kada korisnik izričito uključi rezervnu kopiju u oblaku, Txtura koristi isključivo ograničenu dozvolu <code>https://www.googleapis.com/auth/drive.appdata</code> radi čuvanja, vraćanja ili brisanja šifrovane kopije u skrivenoj fascikli aplikacije. Aplikacija nema pristup drugim datotekama na vašem nalogu i u potpunosti poštuje pravila ograničene upotrebe Google API usluga.
+        </p>
+        <div class="legal-list">
+          <a class="btn" href="./PRIVACY_POLICY">Pročitaj Politiku privatnosti</a>
+          <a class="btn" href="./TERMS_OF_SERVICE">Pročitaj Uslove korišćenja</a>
+          <a class="btn" href="./DATA_SAFETY">Bezbednost podataka (Google Play)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2026 Arpad Vengrin &bull; Txtura (<code>com.txtura</code>) &bull;
+        Contact: <a href="mailto:vengrinarpad@gmail.com">vengrinarpad@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var en = document.getElementById('content-en');
+      var sr = document.getElementById('content-sr');
+      var btnEn = document.getElementById('btn-en');
+      var btnSr = document.getElementById('btn-sr');
+      if (lang === 'sr') {
+        en.classList.add('hidden');
+        sr.classList.remove('hidden');
+        btnEn.classList.remove('active');
+        btnSr.classList.add('active');
+        document.documentElement.lang = 'sr';
+      } else {
+        sr.classList.add('hidden');
+        en.classList.remove('hidden');
+        btnSr.classList.remove('active');
+        btnEn.classList.add('active');
+        document.documentElement.lang = 'en';
+      }
+    }
+  </script>
+</body>
+</html>
