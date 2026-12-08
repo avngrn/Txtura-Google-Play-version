@@ -70,7 +70,7 @@ If declaring categories corresponding to permissions used by a Default SMS Handl
 
 ### G. Financial Info (Optional One-Time In-App Purchases)
 * **Data type:** Purchase history (Google Play Billing non-consumable SKU entitlements)
-* **Collected?** **No** (Developer operates zero backend servers) – Optional one-time purchases for premium themes, Txturas, launcher icons, and bundles are processed exclusively by **Google Play Billing Library** on-device. Payment instruments and billing details are handled solely by Google Play and are never visible to Txtura or the developer. Owned product IDs are cached strictly locally in private app preferences so unlocked styles work offline.
+* **Collected?** **No** (Developer operates zero backend servers) – Optional one-time purchases for premium themes, Txturas, launcher icons, and bundles are processed exclusively by **Google Play Billing Library** on-device. Payment instruments and billing details are handled solely by Google Play and are never visible to Txtura or the developer. Owned product IDs are verified locally on-device (offline RSA signature & integrity checks) and cached strictly locally in **Android Keystore AES-256-GCM** encrypted, integrity-sealed storage so unlocked styles work offline.
 * **Shared?** **No**.
 * **Purpose:** **App functionality** (unlocking and restoring purchased visual styles).
 
@@ -172,7 +172,7 @@ Ako izaberete deklarisanje stavki na osnovu dozvola koje aplikacija koristi kao 
 
 ### G. Finansijski podaci (Opcione jednokratne kupovine u aplikaciji)
 * **Tip podatka:** Istorija kupovina (Google Play Billing jednokratne stavke — SKU identifikatori)
-* **Da li se podaci prikupljaju?** **NE (No)** (Programer nema sopstvene servere) – Opcione jednokratne kupovine premium tema, Txtura, ikonica i paketa obrađuju se isključivo putem zvanične **Google Play Billing** biblioteke na uređaju. Platne kartice i podatke za naplatu obrađuje isključivo Google Play i aplikacija im nikada nema pristup. Kupljeni identifikatori čuvaju se samo lokalno na uređaju radi rada bez interneta.
+* **Da li se podaci prikupljaju?** **NE (No)** (Programer nema sopstvene servere) – Opcione jednokratne kupovine premium tema, Txtura, ikonica i paketa obrađuju se isključivo putem zvanične **Google Play Billing** biblioteke na uređaju. Platne kartice i podatke za naplatu obrađuje isključivo Google Play i aplikacija im nikada nema pristup. Kupljeni identifikatori proveravaju se lokalno (oflajn RSA provera potpisa i integriteta) i čuvaju isključivo lokalno u **Android Keystore AES-256-GCM** šifrovanom i zapečaćenom skladištu radi rada bez interneta.
 * **Da li se dele?** **NE (No)**.
 * **Svrha:** **Funkcionalnost aplikacije (App functionality)** (otključavanje i vraćanje kupljenih vizuelnih stilova).
 
