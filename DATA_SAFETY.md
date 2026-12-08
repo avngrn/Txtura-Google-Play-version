@@ -2,8 +2,8 @@
 
 [English](#english) | [Srpski](#srpski)
 
-**Last updated / Poslednje ažuriranje:** December 3, 2026 / 3. decembar 2026.  
-**Document Version / Verzija dokumenta:** 1.7  
+**Last updated / Poslednje ažuriranje:** December 8, 2026 / 8. decembar 2026.  
+**Document Version / Verzija dokumenta:** 1.8  
 **Application / Aplikacija:** Txtura (`com.txtura`)
 
 ---
@@ -68,6 +68,12 @@ If declaring categories corresponding to permissions used by a Default SMS Handl
 * **Shared?** **No**.
 * **Purpose:** **App functionality** (Dual SIM / Multi-SIM messaging).
 
+### G. Financial Info (Optional One-Time In-App Purchases)
+* **Data type:** Purchase history (Google Play Billing non-consumable SKU entitlements)
+* **Collected?** **No** (Developer operates zero backend servers) – Optional one-time purchases for premium themes, Txturas, launcher icons, and bundles are processed exclusively by **Google Play Billing Library** on-device. Payment instruments and billing details are handled solely by Google Play and are never visible to Txtura or the developer. Owned product IDs are cached strictly locally in private app preferences so unlocked styles work offline.
+* **Shared?** **No**.
+* **Purpose:** **App functionality** (unlocking and restoring purchased visual styles).
+
 ---
 
 ## 2. Security Practices
@@ -100,6 +106,7 @@ If declaring categories corresponding to permissions used by a Default SMS Handl
 | `android.permission.ACCESS_WIFI_STATE` | System | Discovering local Wi-Fi/hotspot LAN addresses during optional Phone ↔ Tablet pairing (strictly local network, never transmitted off-LAN). |
 | `android.permission.FOREGROUND_SERVICE` & `FOREGROUND_SERVICE_REMOTE_MESSAGING` | Optional (when paired) | Maintaining the visible, persistent encrypted local Wi-Fi relay connection between a paired phone and SIM-less tablet for real-time SMS/MMS/voice messaging. |
 | `android.permission.RECEIVE_BOOT_COMPLETED` | System | Restoring scheduled messages, optional Google Drive periodic backup schedule, and message/widget sync after device reboot. |
+| `com.android.vending.BILLING` | Optional (on purchase / sync) | Processing optional one-time non-consumable Google Play in-app purchases (premium themes, Txturas, launcher icons, and bundles) and restoring previously bought items; zero subscriptions and zero developer billing servers. |
 
 ---
 
@@ -163,6 +170,12 @@ Ako izaberete deklarisanje stavki na osnovu dozvola koje aplikacija koristi kao 
 * **Da li se dele?** **NE (No)**.
 * **Svrha:** **Funkcionalnost aplikacije (App functionality)**.
 
+### G. Finansijski podaci (Opcione jednokratne kupovine u aplikaciji)
+* **Tip podatka:** Istorija kupovina (Google Play Billing jednokratne stavke — SKU identifikatori)
+* **Da li se podaci prikupljaju?** **NE (No)** (Programer nema sopstvene servere) – Opcione jednokratne kupovine premium tema, Txtura, ikonica i paketa obrađuju se isključivo putem zvanične **Google Play Billing** biblioteke na uređaju. Platne kartice i podatke za naplatu obrađuje isključivo Google Play i aplikacija im nikada nema pristup. Kupljeni identifikatori čuvaju se samo lokalno na uređaju radi rada bez interneta.
+* **Da li se dele?** **NE (No)**.
+* **Svrha:** **Funkcionalnost aplikacije (App functionality)** (otključavanje i vraćanje kupljenih vizuelnih stilova).
+
 ---
 
 ## 2. Bezbednosne prakse (Security Practices)
@@ -195,3 +208,4 @@ Ako izaberete deklarisanje stavki na osnovu dozvola koje aplikacija koristi kao 
 | `android.permission.ACCESS_WIFI_STATE` | Sistemski | Prepoznavanje lokalne Wi-Fi adrese tokom opcionog povezivanja telefona i tableta (isključivo u lokalnoj mreži). |
 | `android.permission.FOREGROUND_SERVICE` i `FOREGROUND_SERVICE_REMOTE_MESSAGING` | Opciono (kada je upareno) | Održavanje vidljive, šifrovane lokalne Wi-Fi veze između uparenog telefona i tableta bez SIM kartice za razmenu SMS, MMS i glasovnih poruka u stvarnom vremenu. |
 | `android.permission.RECEIVE_BOOT_COMPLETED` | Sistemski | Ponovno pokretanje zakazanih poruka, opcionog rasporeda automatske Google Drive rezervne kopije i osvežavanja vidžeta nakon ponovnog pokretanja uređaja. |
+| `com.android.vending.BILLING` | Opciono (kupovina / sinhronizacija) | Obrada opcionih jednokratnih Google Play kupovina u aplikaciji (premium teme, Txture, ikonice i paketi) i vraćanje ranije kupljenih stavki; bez pretplata i bez servera programera. |
