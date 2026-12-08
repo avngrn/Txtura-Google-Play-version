@@ -2,8 +2,8 @@
 
 [English](#english) | [Srpski](#srpski)
 
-**Last updated / Poslednje ažuriranje:** December 3, 2026 / 3. decembar 2026.  
-**Document Version / Verzija dokumenta:** 1.6  
+**Last updated / Poslednje ažuriranje:** December 8, 2026 / 8. decembar 2026.  
+**Document Version / Verzija dokumenta:** 1.7  
 **Application / Aplikacija:** Txtura (Package: `com.txtura`)  
 **Copyright Holder / Developer / Programer:** Arpad Vengrin  
 **Contact / Kontakt:** vengrinarpad@gmail.com
@@ -30,12 +30,15 @@ Txtura is an open-source Android client application for receiving, reading, orga
 
 ---
 
-## 3. Mobile Carrier Fees, Dual SIM & Paired Tablet Usage
+## 3. Mobile Carrier Fees, Dual SIM, Paired Tablet & Optional One-Time In-App Purchases
 
 Using the Application to send and receive SMS and MMS messages is subject to your mobile carrier's tariff plan(s):
 
 - **Carrier Messaging & Data Charges:** Sending SMS/MMS messages (including from either `SIM 1` or `SIM 2` on Dual SIM devices, or relayed via a locally paired tablet through your phone) and cellular data used for MMS retrieval may incur charges under your mobile carrier contract(s), including roaming charges.
-- **Free Software:** Txtura does not charge per-message fees, subscriptions, or hidden costs. All telecom fees are billed exclusively by your mobile carrier(s).
+- **Core Messaging Free & Zero Subscriptions:** All SMS/MMS messaging, security features, Dual SIM routing, widgets, local Wi-Fi pairing, encrypted Google Drive backup, and a curated collection of free themes, Txturas, and app icons are provided completely free of charge, with **no per-message fees, no advertisements, and no recurring subscriptions**.
+- **Optional One-Time In-App Purchases (Google Play):** Txtura offers optional one-time, non-consumable in-app purchases (*INAPP*) processed exclusively through **Google Play Billing** to permanently unlock additional visual customization items—individual premium themes, background Txturas, launcher app icons, thematic packs (*All Themes Pack*, *All Txturas Pack*, *All App Icons Pack*), or the **All-Access Pass** (which unlocks all current and future visual styles). Purchasing a premium theme also globally unlocks its paired signature Txtura for use with any theme.
+- **Pricing, Payments & Refunds:** Exact localized prices (including applicable taxes) are displayed by Google Play prior to purchase confirmation. All payments, invoicing, and refund requests are handled by Google Play under Google Play's Terms of Service and refund policy. You may request eligible refunds through your Google Play account order history or contact `vengrinarpad@gmail.com` with your Google Play Order ID (`GPA.*`).
+- **Restore Purchases & Refunded Entitlements:** One-time purchases remain permanently tied to your Google Play account and can be restored anytime on new or reinstalled devices via **Settings → About → Restore Purchases** (and are cached locally on-device for uninterrupted offline use). If a purchase is refunded or revoked through Google Play, the associated premium visual style automatically reverts to a free default upon entitlement verification.
 
 ---
 
@@ -76,11 +79,11 @@ Full details are provided in our [Privacy Policy](PRIVACY_POLICY.md), which form
 
 ---
 
-## 8. Intellectual Property & Open-Source License
+## 8. Intellectual Property, Visual Assets & Open-Source License
 
 - **License:** Txtura is open-source software released under the **GNU General Public License version 3 (GPLv3)**.
 - **Your Rights:** You may inspect, modify, and redistribute the source code in compliance with GPLv3 (any redistributed or modified version must remain licensed under GPLv3 and preserve copyright notices).
-- **Branding:** The "Txtura" name, logo, selectable app icons, handcrafted animated/static Txtura artwork, and distinctive visual assets remain the property of the author and may not be used commercially without prior permission.
+- **Branding & Premium Visual Assets:** The "Txtura" name, logo, selectable app icons, handcrafted animated/static Txtura artwork, and distinctive visual assets remain the property of the author and may not be used commercially without prior permission. Unlocking premium themes, Txturas, or app icons via Google Play grants you a personal, non-exclusive, non-transferable license to use those visual styles within the official Txtura application on devices linked to your Google Play account.
 
 ---
 
@@ -144,12 +147,15 @@ Txtura je aplikacija otvorenog koda namenjena operativnom sistemu Android, koja 
 
 ---
 
-## 3. Tarife, naknade operatera, dve SIM kartice i upareni tablet
+## 3. Tarife operatera, dve SIM kartice, upareni tablet i opcione jednokratne kupovine
 
 Korišćenje Aplikacije za slanje i prijem SMS i MMS poruka podleže tarifnom paketu vašeg mobilnog operatera:
 
 - **Troškovi poruka i prenosa podataka:** Slanje SMS i MMS poruka (sa `SIM 1` ili `SIM 2` kartice, kao i sa lokalno uparenog tableta preko vašeg telefona), kao i prenos podataka neophodan za preuzimanje MMS sadržaja, mogu prouzrokovati troškove u skladu sa ugovorom koji imate sa vašim mobilnim operaterima (uključujući roming tarife).
-- **Aplikacija je besplatna:** Txtura ne naplaćuje slanje poruka, pretplatu, niti ima skrivene troškove. Sve telekomunikacione naknade naplaćuje isključivo vaš mobilni operater.
+- **Osnovne funkcije su besplatne, bez pretplate:** Sve funkcije slanja i prijema SMS/MMS poruka, bezbednosne zaštite, Dual SIM podrška, vidžeti, lokalno Wi-Fi uparivanje, šifrovana Google Drive rezervna kopija, kao i pažljivo odabran set besplatnih tema, Txtura i ikonica potpuno su besplatni — **bez naplate po poruci, bez reklama i bez mesečnih ili godišnjih pretplata**.
+- **Opcione jednokratne kupovine u aplikaciji (Google Play):** Txtura nudi opcione jednokratne, trajne kupovine (*INAPP*) koje se obrađuju isključivo putem **Google Play Billing** sistema za trajno otključavanje dodatnih vizuelnih stilova — pojedinačnih premium tema, Txtura, ikonica aplikacije, tematskih paketa (*Paket svih tema*, *Paket svih Txtura*, *Paket svih ikonica*) ili paketa **Otključaj sve zauvek** (*All-Access Pass*, koji otključava sve sadašnje i buduće vizuelne stilove). Kupovina premium teme globalno otključava i njenu matičnu Txturu za korišćenje na svim temama.
+- **Cene, plaćanje i povraćaj novca:** Konačne cene u vašoj lokalnoj valuti (sa pripadajućim porezima) prikazuje Google Play neposredno pre potvrde kupovine. Sva plaćanja, račune i zahteve za povraćaj novca (refund) obrađuje Google Play u skladu sa svojim uslovima korišćenja i politikom povraćaja. Zahtev za povraćaj možete podneti kroz istoriju porudžbina na Google Play nalogu ili pisati na `vengrinarpad@gmail.com` uz broj Google Play porudžbine (`GPA.*`).
+- **Vraćanje kupovina i opoziv nakon povraćaja:** Jednokratne kupovine ostaju trajno vezane za vaš Google Play nalog i možete ih u svakom trenutku vratiti na novom ili ponovo instaliranom uređaju putem **Podešavanja → O aplikaciji → Vrati kupovine** (uz lokalni oflajn keš na uređaju). U slučaju povraćaja novca ili poništenja kupovine na Google Play-u, odgovarajući premium stil automatski se vraća na besplatnu podrazumevanu postavku pri sledećoj sinhronizaciji prava.
 
 ---
 
@@ -190,11 +196,11 @@ Detaljne informacije možete pročitati u dokumentu [Politika privatnosti](PRIVA
 
 ---
 
-## 8. Intelektualna svojina i licenca otvorenog koda
+## 8. Intelektualna svojina, vizuelni sadržaji i licenca otvorenog koda
 
 - **Licenca:** Txtura je softver otvorenog koda objavljen pod uslovima licence **GNU General Public License verzija 3 (GPLv3)**.
 - **Vaša prava:** Imate pravo da pregledate, menjate i distribuirate izvorni kod Aplikacije u skladu sa odredbama GPLv3 licence (svaka redistribuirana ili izmenjena verzija mora ostati pod GPLv3 licencom i sačuvati autorska prava).
-- **Žig i vizuelni identitet:** Naziv „Txtura“, logo, izborne ikonice aplikacije, ručno kreirane pokretne i statične Txture i prateći unikatni vizuelni elementi vlasništvo su autora i ne mogu se koristiti u komercijalne svrhe bez prethodne saglasnosti.
+- **Žig i premium vizuelni sadržaji:** Naziv „Txtura“, logo, izborne ikonice aplikacije, ručno kreirane pokretne i statične Txture i prateći unikatni vizuelni elementi vlasništvo su autora i ne mogu se koristiti u komercijalne svrhe bez prethodne saglasnosti. Otključavanjem premium tema, Txtura ili ikonica putem Google Play kupovine dobijate ličnu, neisključivu i neprenosivu licencu za korišćenje tih vizuelnih stilova u okviru zvanične Txtura aplikacije na uređajima povezanim sa vašim Google Play nalogom.
 
 ---
 
