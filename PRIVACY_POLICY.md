@@ -2,8 +2,8 @@
 
 [English](#english) | [Srpski](#srpski)
 
-**Last updated / Poslednje ažuriranje:** December 3, 2026 / 3. decembar 2026.  
-**Document Version / Verzija dokumenta:** 1.7  
+**Last updated / Poslednje ažuriranje:** December 8, 2026 / 8. decembar 2026.  
+**Document Version / Verzija dokumenta:** 1.8  
 **Application / Aplikacija:** Txtura (Package: `com.txtura`)  
 **Copyright Holder / Developer / Programer:** Arpad Vengrin  
 **Contact / Kontakt:** vengrinarpad@gmail.com
@@ -80,7 +80,8 @@ To provide reliable SMS/MMS messaging and companion features, Txtura requests sp
   - **Optional Automatic Schedule:** If you enable Daily or Weekly automatic backups (with optional Wi-Fi-only and while-charging constraints via Android `WorkManager`), your chosen backup password is stored strictly locally on your device in `noBackupFilesDir`, encrypted by an **Android Keystore AES-256-GCM** hardware-backed key.
   - **Google API Services User Data Policy (Limited Use):** Txtura's use and transfer of information received from Google APIs strictly adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. Google Drive access is used solely to store, restore, or delete your own encrypted Txtura backup file upon your explicit request.
 - **Themes, Live Txturas & 50-Language Localization:** All built-in themes, animated and static Txturas (including the cosmic Astronaut theme), and all 50 supported interface languages are bundled and rendered 100% locally on your device with zero network requests.
-- **Network, Foreground Service & Update Check Permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_REMOTE_MESSAGING`):** Used for carrier MMS data transfer (MMSC APN) and, only if explicitly enabled by you, optional local Wi-Fi phone-to-tablet pairing, optional online URL safety verification, and optional encrypted Google Drive backup/restore. Periodic background checks via the official Google Play In-App Updates API (`WorkManager`, every 6 hours) notify you when a newer version is ready on Google Play. Txtura contains **no analytics, no telemetry, and no ad SDKs**.
+- **Optional One-Time In-App Purchases (`com.android.vending.BILLING`):** Txtura uses the official Google Play Billing Library solely to display localized pricing, process optional one-time non-consumable purchases (individual premium themes, background Txturas, launcher icons, thematic packs, and the All-Access Pass), and restore previously bought items via Google Play. **No subscriptions are offered.** All payment methods, invoices, and financial data are handled exclusively by Google Play under Google's Privacy Policy; Txtura and the developer never receive, process, or store your payment card numbers, billing address, or financial details. Owned product identifiers (SKUs) are cached strictly locally in private app preferences so unlocked visual styles continue working 100% offline without developer servers.
+- **Network, Foreground Service & Update Check Permissions (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_REMOTE_MESSAGING`, `com.android.vending.BILLING`):** Used for carrier MMS data transfer (MMSC APN), optional Google Play Billing entitlement sync/purchases, and—only if explicitly enabled by you—optional local Wi-Fi phone-to-tablet pairing, optional online URL safety verification, and optional encrypted Google Drive backup/restore. Periodic background checks via the official Google Play In-App Updates API (`WorkManager`, every 6 hours) notify you when a newer version is ready on Google Play. Txtura contains **no analytics, no telemetry, and no ad SDKs**.
 
 ---
 
@@ -89,6 +90,7 @@ To provide reliable SMS/MMS messaging and companion features, Txtura requests sp
 Txtura **does NOT share, sell, or rent** your personal data to any third parties, advertisers, or analytics providers.
 
 - **Mobile Carriers:** When you send an SMS or MMS, message content and recipient phone numbers are transmitted through your mobile carrier's infrastructure as part of standard telecom service under your carrier agreement.
+- **Google Play Billing:** If you choose to make an optional one-time in-app purchase, payment processing and purchase entitlement records are managed directly by Google Play on your device under Google's Privacy Policy. Txtura operates no developer billing servers and never transmits your messages, contacts, or personal content to Google Play.
 - **External Browser:** If you explicitly tap a verified hyperlink and choose *"Open in default browser"*, Android hands that URL to your chosen web browser app.
 - **Zero Tracking SDKs:** Txtura does not include Google Analytics, Firebase Analytics, Facebook SDK, ad networks, or any user-tracking libraries.
 
@@ -109,7 +111,7 @@ Txtura **does NOT share, sell, or rent** your personal data to any third parties
 - **Full User Control:** Deleting any message or conversation permanently removes it from local app storage once emptied from Trash (with configurable auto-delete retention, default 30 days, plus optional 24-hour OTP auto-cleanup).
 - **Local Wi-Fi Pairing Removal:** Unpairing a phone or tablet in *Settings → Pair Phone & Tablet* immediately stops the local foreground service, revokes the pairing keys, and clears synced companion conversations stored on the tablet.
 - **Google Drive Backup Deletion:** If you use optional Google Drive Cloud Backup, you can permanently delete your remote encrypted backup file or disconnect Google Drive at any time in *Settings → Data & Storage* (which also cancels scheduled backups and deletes the local Keystore-wrapped password).
-- **Uninstallation:** Uninstalling Txtura erases all internal databases, widget bindings, preferences, Keystore-wrapped secrets, and cached files from your device.
+- **Uninstallation & Purchase Restoration:** Uninstalling Txtura erases all internal databases, widget bindings, preferences, local purchase entitlement cache, Keystore-wrapped secrets, and cached files from your device. Your optional Google Play one-time purchase records remain safely associated with your Google account so you can restore unlocked themes, Txturas, and icons anytime after reinstalling.
 
 ---
 
@@ -209,7 +211,8 @@ Da bi pružila pouzdanu funkcionalnost slanja i prijema poruka i pratećih opcij
   - **Opcioni automatski raspored:** Ako uključite dnevno ili nedeljno automatsko čuvanje (sa opcijama samo preko Wi-Fi mreže i samo dok se uređaj puni preko Android `WorkManager`-a), vaša lozinka kopije čuva se isključivo lokalno, šifrovana **Android Keystore AES-256-GCM** ključem.
   - **Pravila ograničene upotrebe Google API usluga:** Korišćenje informacija dobijenih putem Google API-ja u aplikaciji Txtura u potpunosti je usklađeno sa pravilima ograničene upotrebe (Limited Use requirements). Pristup Google Drive nalogu koristi se isključivo za čuvanje, vraćanje ili brisanje vaše šifrovane kopije na vaš izričit zahtev.
 - **Teme, pokretne Txture i lokalizacija na 50 jezika:** Sve ugrađene teme, pokretne i statične Txture (uključujući svemirsku temu Astronaut) i svih 50 podržanih jezika interfejsa nalaze se i obrađuju 100% lokalno na uređaju bez ikakvih mrežnih zahteva.
-- **Mrežne dozvole, usluge u prvom planu i provera ažuriranja (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_REMOTE_MESSAGING`):** Koriste se za prenos MMS poruka preko mobilnog operatera i, isključivo ako to uključite, za lokalno Wi-Fi povezivanje sa tabletom, proveru bezbednosti adresa i šifrovanu Google Drive rezervnu kopiju. Periodična provera preko zvanične Google Play usluge (na svakih 6 sati) javlja kada je dostupno novo ažuriranje na Google Play prodavnici. Aplikacija **ne sadrži analitiku, praćenje niti reklame**.
+- **Opcione jednokratne kupovine u aplikaciji (`com.android.vending.BILLING`):** Txtura koristi zvaničnu Google Play Billing biblioteku isključivo za prikaz lokalnih cena, obradu opcionih jednokratnih (non-consumable) kupovina (pojedinačnih premium tema, Txtura, ikonica aplikacije, tematskih paketa i paketa *Otključaj sve zauvek*) i vraćanje ranije kupljenih stavki sa Google Play naloga. **Aplikacija ne nudi pretplate.** Sva plaćanja, platne kartice i finansijske podatke obrađuje isključivo Google Play u skladu sa Google politikom privatnosti; Txtura i programer nikada nemaju pristup brojevima kartica, adresi naplate niti finansijskim podacima korisnika. Identifikatori kupljenih stavki keširaju se isključivo lokalno na uređaju kako bi otključani stilovi radili 100% oflajn, bez servera programera.
+- **Mrežne dozvole, usluge u prvom planu i provera ažuriranja (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_REMOTE_MESSAGING`, `com.android.vending.BILLING`):** Koriste se za prenos MMS poruka preko mobilnog operatera, opcionu sinhronizaciju i obradu jednokratnih kupovina putem Google Play prodavnice i — isključivo ako to uključite — za lokalno Wi-Fi povezivanje sa tabletom, proveru bezbednosti adresa i šifrovanu Google Drive rezervnu kopiju. Periodična provera preko zvanične Google Play usluge (na svakih 6 sati) javlja kada je dostupno novo ažuriranje na Google Play prodavnici. Aplikacija **ne sadrži analitiku, praćenje niti reklame**.
 
 ---
 
@@ -218,6 +221,7 @@ Da bi pružila pouzdanu funkcionalnost slanja i prijema poruka i pratećih opcij
 Txtura **NE deli, NE prodaje i NE iznajmljuje** vaše lične podatke bilo kojim trećim licima, marketinškim agencijama ili analitičkim kompanijama.
 
 - **Telekomunikacioni operateri:** Prilikom slanja SMS i MMS poruka, sadržaj poruke i broj primaoca prenose se putem infrastrukture vašeg mobilnog operatera u skladu sa vašim ugovorom sa operaterom.
+- **Google Play naplata (Billing):** Ukoliko se odlučite za opcionu jednokratnu kupovinu u aplikaciji, obradu plaćanja i evidenciju kupljenih stavki vrši direktno Google Play u skladu sa Google politikom privatnosti. Txtura nema sopstvene servere za naplatu i nikada ne prosleđuje vaše poruke, kontakte niti lični sadržaj ka Google Play servisu.
 - **Podrazumevani pregledač:** Ako eksplicitno dodirnete bezbedan hiperlink u poruci i izaberete *„Otvori u pregledaču“*, Android prosleđuje tu adresu vašem podrazumevanom veb pregledaču.
 - **Bez SDK-ova za praćenje:** Aplikacija ne koristi Google Analytics, Firebase Analytics, Facebook SDK niti bilo koje alate za praćenje korisnika.
 
@@ -238,7 +242,7 @@ Txtura **NE deli, NE prodaje i NE iznajmljuje** vaše lične podatke bilo kojim 
 - **Potpuna kontrola korisnika:** Brisanjem poruke ili razgovora podaci se trajno uklanjaju iz lokalne baze nakon isteka perioda zadržavanja u korpi (podrazumevano 30 dana, uz opciono automatsko brisanje jednokratnih kodova posle 24 sata) ili odmah pražnjenjem korpe.
 - **Prekid lokalnog Wi-Fi uparivanja:** Prekidanjem uparivanja u *Podešavanja → Povezivanje telefona i tableta* odmah se zaustavlja lokalna usluga, brišu ključevi povezivanja i uklanjaju sinhronizovani razgovori sa tableta.
 - **Brisanje Google Drive kopije:** Ako koristite opcionu Google Drive rezervnu kopiju, u svakom trenutku možete trajno obrisati šifrovanu datoteku sa Google Drive naloga ili prekinuti vezu u *Podešavanja → Podaci i skladište* (čime se otkazuju i zakazane kopije i briše lokalno šifrovana lozinka).
-- **Deinstalacija:** Deinstaliranjem aplikacije sa uređaja brišu se sve interne baze, podešavanja vidžeta, konfiguracioni fajlovi, Keystore tajne i keš.
+- **Deinstalacija i vraćanje kupovina:** Deinstaliranjem aplikacije sa uređaja brišu se sve interne baze, podešavanja vidžeta, lokalni keš kupljenih stavki, konfiguracioni fajlovi, Keystore tajne i keš. Evidencija vaših opcionih jednokratnih kupovina ostaje trajno vezana za vaš Google Play nalog, pa kupljene teme, Txture i ikonice možete u svakom trenutku vratiti nakon ponovne instalacije.
 
 ---
 
