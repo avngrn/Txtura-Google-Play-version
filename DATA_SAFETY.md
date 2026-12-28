@@ -3,7 +3,7 @@
 [English](#english) | [Srpski](#srpski)
 
 **Last updated / Poslednje ažuriranje:** December 28, 2026 / 28. decembar 2026.  
-**Document Version / Verzija dokumenta:** 2.1  
+**Document Version / Verzija dokumenta:** 2.2  
 **Application / Aplikacija:** Txtura (`com.txtura`)
 
 ---
